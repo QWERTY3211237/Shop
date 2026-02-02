@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Eric Emanuel Shorts</title>
+<style>
+body{margin:0;font-family:Arial,sans-serif;background:#0f0f0f;color:white;padding-bottom:70px;}
+.hero{height:70vh;display:flex;flex-direction:column;justify-content:center;align-items:center;background:linear-gradient(120deg,#ff2f92,#7b2cff);text-align:center;}
+.hero h1{font-size:48px;letter-spacing:3px;}
+.hero p{font-size:18px;opacity:.9;}
+.edit{margin-top:20px;width:220px;height:220px;border-radius:20px;background:linear-gradient(45deg,#fff,#ff2f92,#7b2cff);animation:spin 6s linear infinite;display:flex;align-items:center;justify-content:center;font-weight:bold;color:black;}
+@keyframes spin{0%{transform:rotate(0deg)}100%{transform:rotate(360deg)}}
+.gallery{padding:30px;text-align:center;}
+.gallery h2{color:#ff2f92;margin-bottom:20px;}
+.gallery-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:15px;}
+.gallery-grid img{width:100%;border-radius:15px;transition:.4s;}
+.gallery-grid img:hover{transform:scale(1.08);}
+.products{padding:30px;display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:20px;}
+.card{background:#1c1c1c;border-radius:15px;padding:12px;text-align:center;transition:.3s;}
+.card:hover{transform:scale(1.05);}
+.card img{width:100%;border-radius:12px;}
+button{margin-top:10px;width:100%;padding:10px;background:#ff2f92;border:none;color:white;border-radius:10px;font-size:16px;cursor:pointer;}
+button:hover{opacity:.8;}
+.bottom-nav{position:fixed;bottom:0;left:0;width:100%;display:flex;background:#141414;justify-content:space-around;padding:10px 0;border-top:1px solid #ff2f92;}
+.bottom-nav button{width:30%;}
+.cart-items{position:fixed;top:20%;right:10px;background:#1c1c1c;padding:15px;border-radius:10px;width:250px;max-height:400px;overflow-y:auto;display:none;color:white;}
+.cart-items h3{margin-top:0;color:#ff2f92;}
+.modal{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.8);justify-content:center;align-items:center;z-index:1000;}
+.modal-content{background:#1c1c1c;padding:20px;border-radius:15px;width:90%;max-width:400px;text-align:center;}
+.modal-content input{width:90%;padding:10px;margin:10px 0;border-radius:10px;border:none;}
+.info{background:#141414;padding:25px;text-align:center;}
+.info h2{color:#ff2f92;}
+.map-section{padding:30px;text-align:center;background:#141414;color:white;}
+.map-section h2{color:#ff2f92;margin-bottom:15px;}
+.map-section p{margin-bottom:20px;}
+.map-container{width:100%;border-radius:15px;overflow:hidden;box-shadow:0 4px 10px rgba(0,0,0,.5);}
+footer{text-align:center;padding:15px;opacity:.6;}
+</style>
+</head>
+<body>
+
+<section class="hero">
+<h1>ERIC EMANUEL</h1>
+<p>Трендовые шорты 2026</p>
+<div class="edit">SHORTS EDIT</div>
+</section>
+
+<section class="gallery">
+<h2>🔥 Коллекция</h2>
+<div class="gallery-grid">
+<img src="https://www.ericemanuel.com/cdn/shop/files/Kids_Orange-1_a78bd8e8-b53f-4b97-90c3-2e2c65d18843.jpg?v=1743450271&width=2400" alt="Orange Shorts">
+<img src="https://images.stockx.com/images/Eric-Emanuel-EE-Basic-Shorts-Sky.png?auto=compress&bg=FFFFFF&dpr=2&fit=fill&fm=webp&h=500&q=90&trim=color&updated_at=1632951818&w=700" alt="Sky Blue Shorts">
+<img src="https://www.ericemanuel.com/cdn/shop/files/EE_Basics_Paisley_DarkGrey-1.jpg?v=1757081830&width=2399" alt="Paisley Dark Grey Shorts">
+<img src="https://originsnyc.com/cdn/shop/files/54558271-a355-4c0b-b86c-e1925c018cae.jpg?v=1686500141" alt="Green Paisley Shorts">
+<img src="https://store.yankeekicks.com/cdn/shop/files/1715788594516_Screenshot_202024-05-15_20at_2011.56.23_E2_80_AFAM_93d7a9f9-b671-4b77-9791-0337e73acacc.png?v=1726279070" alt="Dark Blue Logo Shorts">
+</div>
+</section>
+
+<section class="products">
+<div class="card">
+<img src="https://www.ericemanuel.com/cdn/shop/files/Kids_Orange-1_a78bd8e8-b53f-4b97-90c3-2e2c65d18843.jpg?v=1743450271&width=2400" alt="Orange Shorts">
+<h3>Orange EE Shorts</h3>
+<p>14000</p>
+<button onclick="addToCart('Orange EE Shorts',14000)">Купить</button>
+</div>
+<div class="card">
+<img src="https://images.stockx.com/images/Eric-Emanuel-EE-Basic-Shorts-Sky.png?auto=compress&bg=FFFFFF&dpr=2&fit=fill&fm=webp&h=500&q=90&trim=color&updated_at=1632951818&w=700" alt="Sky Blue Shorts">
+<h3>Sky Blue EE Shorts</h3>
+<p>14000</p>
+<button onclick="addToCart('Sky Blue EE Shorts',14000)">Купить</button>
+</div>
+<div class="card">
+<img src="https://www.ericemanuel.com/cdn/shop/files/EE_Basics_Paisley_DarkGrey-1.jpg?v=1757081830&width=2399" alt="Paisley Dark Grey Shorts">
+<h3>Paisley Dark Grey EE Shorts</h3>
+<p>15000</p>
+<button onclick="addToCart('Paisley Dark Grey EE Shorts',15000)">Купить</button>
+</div>
+</section>
+
+<!-- CART -->
+<div class="cart-items" id="cart-items">
+<h3>Корзина</h3>
+<ul id="cart-list"></ul>
+<p>Сумма: <span id="cart-total">0</span> ₸</p>
+<button onclick="checkout()">Оформить</button>
+</div>
+
+<!-- MODAL -->
+<div class="modal" id="modal">
+<div class="modal-content">
+<h2 id="modal-title">Регистрация</h2>
+<input type="text" id="username" placeholder="Имя">
+<input type="password" id="password" placeholder="Пароль">
+<input type="text" id="card" placeholder="Номер карты (для привязки)">
+<button onclick="register()">Сохранить</button>
+<button onclick="closeModal()">Закрыть</button>
+<button onclick="contactTelegram()">Связаться через Telegram</button>
+</div>
+</div>
+
+<section class="info">
+<h2>💳 Оплата</h2>
+<p>Kaspi • Перевод на карту • Наличными</p>
+<h2>🚚 Доставка</h2>
+<p>Только по городу Костанай</p>
+</section>
+
+<section class="map-section">
+<h2>📍 Где доставляем</h2>
+<p>Смотрите карту Костаная ниже:</p>
+<div class="map-container">
+<iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2916.920321006473!2d63.57972231523253!3d53.21938208013682!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x42a6d6a9c06c7e6d%3A0x8056d36f7e67d6a4!2sKostanay%2C%20Kazakhstan!5e0!3m2!1sen!2s!4v1700000000000!5m2!1sen!2s"
+width="100%" height="400" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+</div>
+</section>
+
+<footer>© Eric Emanuel Store | Kostanay</footer>
+
+<!-- BOTTOM NAV -->
+<div class="bottom-nav">
+<button onclick="toggleCart()">🛒 Корзина (<span id="cart-count">0</span>)</button>
+<button onclick="openModal('login')">👤 Вход</button>
+<button onclick="openModal('register')">✍️ Регистрация</button>
+</div>
+
+<script>
+// CART
+let cart = [];
+function addToCart(name, price){
+  cart.push({name:name, price:price});
+  updateCart();
+}
+function updateCart(){
+  const cartList = document.getElementById('cart-list');
+  const cartCount = document.getElementById('cart-count');
+  const cartTotal = document.getElementById('cart-total');
+  cartList.innerHTML = '';
+  let total = 0;
+  cart.forEach(item=>{
+    const li = document.createElement('li');
+    li.textContent = item.name + ' - ' + item.price + ' ₸';
+    cartList.appendChild(li);
+    total += item.price;
+  });
+  cartCount.textContent = cart.length;
+  cartTotal.textContent = total;
+}
+function toggleCart(){
+  const cartDiv = document.getElementById('cart-items');
+  cartDiv.style.display = cartDiv.style.display === 'block' ? 'none' : 'block';
+}
+function checkout(){
+  if(cart.length===0){alert('Корзина пуста!');return;}
+  let summary = 'Ваш заказ:\n';
+  cart.forEach(item=>{summary+=item.name+' - '+item.price+' ₸\n';});
+  summary+='Сумма: '+cart.reduce((sum,item)=>sum+item.price,0)+' ₸';
+  alert(summary+'\n\nСпасибо за заказ! Свяжитесь через Telegram или оплатите карту.');
+  cart=[]; updateCart();
+}
+
+// MODAL
+function openModal(type){
+  document.getElementById('modal').style.display='flex';
+  document.getElementById('modal-title').textContent = type==='login'?'Вход':'Регистрация';
+}
+function closeModal(){document.getElementById('modal').style.display='none';}
+function register(){
+  let user = document.getElementById('username').value;
+  let card = document.getElementById('card').value;
+  if(user===''){alert('Введите имя'); return;}
+  if(card===''){alert('Введите карту'); return;}
+  alert('Пользователь '+user+' зарегистрирован!\nКарта привязана: '+card);
+  closeModal();
+}
+function contactTelegram(){
+  window.open('https://t.me/userfccom','_blank');
+}
+</script>
+</body>
+</html>
